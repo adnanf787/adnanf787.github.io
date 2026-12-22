@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ff0000">
+  <title>Adnan Faisal — UI/UX Designer &amp; Product Developer</title>
+  <meta name="description" content="Selected work by Adnan Faisal, a UI/UX designer and product developer based in Lahore, Pakistan.">
+  <link rel="preload" href="./assets/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/fibre.webp" as="image">
+  <link rel="preload" href="./assets/tear.png" as="image" crossorigin>
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="stylesheet" href="./capabilities.css?v=8">
+  <script>
+    if (!location.hash && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+      history.scrollRestoration = "manual";
+      document.documentElement.classList.add("opening", "entering");
+    }
+  </script>
+  <script src="./clock.js?v=3" defer></script>
+  <script src="./capabilities.js?v=7" defer></script>
+  <link rel="stylesheet" href="./infraflow.css?v=2">
+</head>
+<body>
+  <div class="intro">
+    <section class="hero" aria-labelledby="site-name">
+      <h1 class="visually-hidden" id="site-name">Adnan Labz</h1>
+      <div class="hero__halo" aria-hidden="true"></div>
+      <div class="hero__lattice" aria-hidden="true"></div>
+
+      <div class="hero__readouts" aria-hidden="true">
+        <span class="readout readout--hours" data-readout="hour">––</span>
+        <span class="readout readout--minutes" data-readout="minute">––</span>
+        <span class="readout readout--month" data-readout="month">–––</span>
+        <span class="readout readout--day" data-readout="day">––</span>
+      </div>
+
+      <svg class="clock" viewBox="-400 -400 800 800" role="group" aria-label="Analog clock">
+        <defs>
+          <linearGradient id="hand-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-205" y2="-325">
+            <stop stop-color="#ff0000"/>
+            <stop offset="1" stop-color="#780000"/>
+          </linearGradient>
+        </defs>
+        <g class="clock__hand" data-unit="hour" role="slider" tabindex="0"
+           aria-label="Hour hand" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"
+           aria-describedby="clock-instructions">
+          <line x1="0" x2="0" y1="0" y2="-192"/>
+          <circle class="clock__tip" cx="0" cy="-192" r="6"/>
+          <circle class="clock__target" cx="0" cy="-192" r="32"/>
+        </g>
+        <g class="clock__hand" data-unit="minute" role="slider" tabindex="0"
+           aria-label="Minute hand" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"
+           aria-describedby="clock-instructions">
+          <line x1="0" x2="0" y1="0" y2="-255"/>
+          <circle class="clock__tip" cx="0" cy="-255" r="6"/>
+          <circle class="clock__target" cx="0" cy="-255" r="32"/>
+        </g>
+        <g class="clock__hand" data-unit="second" role="slider" tabindex="0"
+           aria-label="Second hand" aria-valuemin="0" aria-valuemax="59" aria-valuenow="0"
+           aria-describedby="clock-instructions">
+          <line x1="0" x2="0" y1="0" y2="-320"/>
+          <circle class="clock__tip" cx="0" cy="-320" r="6"/>
+          <circle class="clock__target" cx="0" cy="-320" r="32"/>
+        </g>
+        <circle class="clock__pivot" cx="0" cy="0" r="6"/>
+      </svg>
+
+      <span class="hero__work">Work</span>
+      <div class="hero__strip" aria-hidden="true">
+        <span class="hero__initials">A.</span>
+        <span class="hero__identity">Adnan Labz</span>
+      </div>
+      <button class="control control--help" type="button" aria-label="Clock help"
+              aria-expanded="false" aria-controls="clock-instructions">
+        <span class="control__face" aria-hidden="true">?</span>
+      </button>
+      <p class="clock-help" id="clock-instructions" hidden>
+        Drag a hand or focus it and use the arrow keys. Reset to return to live time.
+      </p>
+      <button class="control control--reset" type="button" aria-label="Reset to live time">
+        <span class="control__face">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 9a8 8 0 0 0-14-2L4 10m0-6v6h6m-6 5a8 8 0 0 0 14 2l2-3m0 6v-6h-6"/>
+          </svg>
+        </span>
+      </button>
+      <span class="control control--secondary" aria-hidden="true">
+        <span class="control__face">
+          <svg viewBox="0 0 24 24"><path d="M5 9v6m5-6v6m5-5v4m5-5v6"/></svg>
+        </span>
+      </span>
+      <a class="hero__capabilities-link" href="#capabilities" aria-label="Go to capabilities">
+        <svg class="hero__down" viewBox="0 0 24 32" aria-hidden="true">
+          <path d="M10.5 0h3v23H21l-9 9-9-9h7.5z"/>
+        </svg>
+      </a>
+      <time class="visually-hidden" id="clock-time"></time>
+      <span class="visually-hidden" id="clock-status" role="status"></span>
+    </section>
+  </div>
+  <main>
+    <section class="cover" id="top" aria-labelledby="name">
+      <header>
+        <a class="mark" href="#top" aria-label="Adnan Faisal home">AF<span>.</span></a>
+        <span class="location">Lahore, Pakistan</span>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#capabilities">About</a>
+          <a href="mailto:adnanf627@gmail.com">Contact ↗</a>
+        </nav>
+      </header>
+      <h1 id="name"><span class="first"><span>Adnan</span></span> <span class="last"><span>Faisal</span></span></h1>
+      <p class="role">UI/UX Designer &amp;<br>Product Developer</p>
+      <a class="explore" href="#work">
+        <svg viewBox="0 0 36 58" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 1v54M2 39l16 16 16-16"/>
+        </svg>
+        Explore work
+      </a>
+      <svg class="ink" viewBox="0 0 540 62" aria-hidden="true">
+        <path d="M6 52Q158 9 482 10Q561 10 501 15Q314 24 194 51" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" pathLength="1"/>
+      </svg>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-heading">
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <div class="controls">
+          <span class="position"><span>01</span> / 05</span>
+          <button type="button" aria-label="Previous project" data-step="-1">←</button>
+          <button type="button" aria-label="Next project" data-step="1">→</button>
+        </div>
+      </div>
+      <div class="showcase" aria-live="polite">
+        <article class="project" id="project-1" aria-labelledby="title-1">
+          <a class="preview" href="https://olpers.vercel.app" target="_blank" rel="noopener" aria-label="Visit Olper’s">
+            <span class="studio">
+              <span class="monitor"><img src="assets/milk.jpg" width="1440" height="900" loading="lazy" alt="A milk bottle framed by a splash of milk against the red Olper’s wordmark"></span>
+              <span class="phone"><img src="assets/mobile-milk.jpg" width="780" height="1688" loading="lazy" alt=""></span>
+            </span>
+          </a>
+          <div class="caption">
+            <h3 id="title-1">Olper’s</h3>
+            <div class="copy">
+              <strong>Brand website concept</strong>
+              <p>A dairy shelf reimagined for the web. Visitors can explore the range and ask an AI chatbot about the products.</p>
+            </div>
+            <a class="visit" href="https://olpers.vercel.app" target="_blank" rel="noopener">Visit project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project" id="project-2" aria-labelledby="title-2">
+          <a class="preview" href="https://thinktwice-c9zp.vercel.app" target="_blank" rel="noopener" aria-label="Visit ThinkTwice">
+            <span class="studio">
+              <span class="monitor"><img src="assets/finance.jpg" width="1440" height="900" loading="lazy" alt="ThinkTwice landing page with teal typography and a dotted wave"></span>
+              <span class="phone"><img src="assets/mobile-finance.jpg" width="780" height="1688" loading="lazy" alt=""></span>
+            </span>
+          </a>
+          <div class="caption">
+            <h3 id="title-2">ThinkTwice</h3>
+            <div class="copy">
+              <strong>Personal finance · SaaS</strong>
+              <p>Which subscriptions still earn their place? ThinkTwice helps people review recurring costs and put the savings toward a personal goal.</p>
+            </div>
+            <a class="visit" href="https://thinktwice-c9zp.vercel.app" target="_blank" rel="noopener">Visit project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project" id="project-3" aria-labelledby="title-3">
+          <a class="preview" href="https://decaffe.vercel.app" target="_blank" rel="noopener" aria-label="Visit Deecaffee">
+            <span class="studio">
+              <span class="monitor"><img src="assets/coffee.jpg" width="1440" height="900" loading="lazy" alt="Deecaffee’s blue coffee homepage with oversized cream lettering"></span>
+              <span class="phone"><img src="assets/mobile-coffee.jpg" width="780" height="1688" loading="lazy" alt=""></span>
+            </span>
+          </a>
+          <div class="caption">
+            <h3 id="title-3">Deecaffee</h3>
+            <div class="copy">
+              <strong>Interactive website</strong>
+              <p>A coffee menu you can filter by preference, paired with a 3D experience that brings the drinks into view.</p>
+            </div>
+            <a class="visit" href="https://decaffe.vercel.app" target="_blank" rel="noopener">Visit project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project" id="project-4" aria-labelledby="title-4">
+          <a class="preview" href="https://project-3-mmh1.vercel.app/anomalies" target="_blank" rel="noopener" aria-label="Visit AudiencePulse PK">
+            <span class="studio">
+              <span class="monitor"><img src="assets/pulse.jpg" width="1440" height="900" loading="lazy" alt="AudiencePulse campaign filters, anomaly counts and engagement chart"></span>
+              <span class="phone"><img src="assets/mobile-pulse.jpg" width="780" height="1688" loading="lazy" alt=""></span>
+            </span>
+          </a>
+          <div class="caption">
+            <h3 id="title-4">AudiencePulse PK</h3>
+            <div class="copy">
+              <strong>Campaign analytics</strong>
+              <p>An analytics dashboard for spotting unusual shifts in social engagement. Filter campaigns and investigate spikes using synthetic demo data.</p>
+            </div>
+            <a class="visit" href="https://project-3-mmh1.vercel.app/anomalies" target="_blank" rel="noopener">Visit project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project" id="project-5" aria-labelledby="title-5">
+          <a class="preview" href="https://adwexy.com" target="_blank" rel="noopener" aria-label="Visit Adwexy">
+            <span class="studio">
+              <span class="monitor"><img src="assets/agency.jpg" width="1440" height="900" loading="lazy" alt="Adwexy’s monochrome homepage and studio introduction"></span>
+              <span class="phone"><img src="assets/mobile-agency.jpg" width="780" height="1688" loading="lazy" alt=""></span>
+            </span>
+          </a>
+          <div class="caption">
+            <h3 id="title-5">Adwexy</h3>
+            <div class="copy">
+              <strong>Digital branding</strong>
+              <p>A visual identity built around the web, with typography and motion guiding visitors from the studio’s introduction to its work and services.</p>
+            </div>
+            <a class="visit" href="https://adwexy.com" target="_blank" rel="noopener">Visit project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="project-index" role="group" aria-label="Choose a project">
+        <button type="button" aria-controls="project-1">Olper’s</button>
+        <button type="button" aria-controls="project-2">ThinkTwice</button>
+        <button type="button" aria-controls="project-3">Deecaffee</button>
+        <button type="button" aria-controls="project-4">AudiencePulse PK</button>
+        <button type="button" aria-controls="project-5">Adwexy</button>
+      </div>
+    </section>
+
+    <section class="flow" id="infraflow" aria-labelledby="flow-name">
+      <div class="flow-copy">
+        <p class="flow-status">In development</p>
+        <h2 id="flow-name">Currently <em>building.</em></h2>
+        <p class="flow-lead">An AI-powered business automation platform built for small businesses.</p>
+      </div>
+      <div class="flow-stage">
+        <img class="flow-logo" src="assets/infraflow/lockup.webp" width="1500" height="363" alt="InfraFlow" loading="lazy">
+        <div class="flow-window">
+          <img src="assets/infraflow/glimpse.webp" width="1494" height="597" loading="lazy" alt="A glimpse of the sales chart in the dashboard concept">
+        </div>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capabilities" aria-labelledby="about">
+      <figure class="portrait">
+        <img src="assets/adnan-3d-studio.jpg" alt="3D cartoon portrait of Adnan Faisal in rimless glasses and a charcoal bomber jacket" width="1122" height="1402" loading="lazy">
+      </figure>
+      <div class="profile">
+        <h2 id="about">About <em>me</em></h2>
+        <p>I’m Adnan Faisal, a UI/UX designer and product developer based in Lahore, Pakistan.</p>
+        <p>I design brand websites and build tools that help people make sense of their data. My work spans interface design, full-stack development and AI automation.</p>
+        <p>I’m in my final year studying Artificial Intelligence at the University of Management and Technology.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="contact" aria-labelledby="invitation">
+    <h2 id="invitation">
+      <span><b>Let’s make</b></span>
+      <span><em>something<i>.</i></em></span>
+    </h2>
+    <div class="signoff">
+      <span class="signature" aria-label="Adnan Faisal">AF<i>.</i></span>
+      <address>
+        <a href="mailto:adnanf627@gmail.com">adnanf627@gmail.com <span aria-hidden="true">↗</span></a>
+        <a href="tel:+923221968196">+92 322 1968196 <span aria-hidden="true">↗</span></a>
+      </address>
+      <a class="return" href="#top">Back to top
+        <span aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 36V4M6 18 20 4l14 14"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
