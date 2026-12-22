@@ -422,7 +422,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .work h3 { font-size: 5.4vw; overflow-wrap: anywhere; }
 #title-4 { font-size: 4.45vw; }
 .copy { max-width: 46ch; }
-.copy strong { font-weight: 600; }
+.copy strong { display: block; font-weight: 600; }
 .copy p {
   color: #bcbab3;
   font-size: .94em;
@@ -465,11 +465,6 @@ nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
   .controls button { transition: color .25s, background .25s; }
   .project-index button::before { transition: transform .55s var(--ease); }
   .work.reveal .showcase { animation: expand-print 1.05s var(--ease) backwards; }
-  .work.reveal h2 { animation: settle .75s var(--ease) backwards; }
-  .work.reveal h2 em { display: inline-block; animation: settle .8s .1s var(--ease) backwards; }
-  .active .caption > * { animation: settle .58s .09s var(--ease) backwards; }
-  .active .copy { animation-delay: .16s; }
-  .active .visit { animation-delay: .22s; }
 }
 @keyframes expand-print {
   from { clip-path: inset(0 12% 22%); }
@@ -698,23 +693,199 @@ footer i { color: var(--orange); }
   .return { font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .t-mask {
+    display: block;
+    clip-path: inset(-.16em -.14em -.26em -.14em);
+    view-timeline: --line block;
+  }
+  .t-line, .t-switch {
+    display: block;
+  }
   .portrait { transition: transform .7s var(--print-ease); }
   .portrait:hover { transform: scale(1.025); }
   .signoff address a { transition: background-size .45s var(--print-ease); }
   .return span { transition: color .35s, background .35s; }
   .return:is(:hover,:focus-visible) svg { animation: lift-arrow .6s var(--print-ease); }
-  @supports (animation-timeline: view()) {
-    .portrait, .profile > *, footer h2 b, footer h2 em, .signoff {
-      animation: print-rise linear both;
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    html:not(.opening):not(.entering) .cover {
+      view-timeline: --cover block;
+    }
+    html:not(.opening):not(.entering) .cover header {
+      animation: t-soft-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --cover;
+      animation-range: exit 2% exit 46%;
+    }
+    html:not(.opening):not(.entering) .cover .role .t-line {
+      --stagger: calc(var(--line-i, 0) * 3%);
+      animation: t-line-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --cover;
+      animation-range: exit calc(3% + var(--stagger)) exit calc(48% + var(--stagger));
+    }
+    html:not(.opening):not(.entering) .cover .first span {
+      animation: t-cover-lift auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --cover;
+      animation-range: exit 8% exit 66%;
+    }
+    html:not(.opening):not(.entering) .cover .last span {
+      animation: t-cover-lift auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --cover;
+      animation-range: exit 12% exit 74%;
+    }
+    html:not(.opening):not(.entering) .cover .explore {
+      animation: t-soft-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --cover;
+      animation-range: exit 14% exit 62%;
+    }
+    html:not(.opening):not(.entering) .cover .ink {
+      animation: t-ink-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --cover;
+      animation-range: exit 12% exit 58%;
+    }
+
+    .work-heading .t-line {
+      --stagger: calc(min(var(--line-i, 0), 3) * 2.5%);
+      animation:
+        t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-line-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range:
+        entry calc(4% + var(--stagger)) cover calc(25% + var(--stagger)),
+        exit calc(10% + var(--stagger) * .3) exit calc(88% + var(--stagger) * .3);
+    }
+    .work-heading h2 em {
+      animation:
+        t-em-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-em-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range: entry 9% cover 30%, exit 10% exit 88%;
+    }
+    .work-heading .controls {
+      animation:
+        t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-soft-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 8% cover 28%, exit 12% exit 88%;
+    }
+    .work .caption .t-line {
+      --stagger: calc(min(var(--line-i, 0), 5) * 1.2%);
+      animation:
+        t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-line-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range:
+        entry calc(2% + var(--stagger)) cover calc(14% + var(--stagger)),
+        exit calc(10% + var(--stagger) * .3) exit calc(90% + var(--stagger) * .3);
+    }
+    .work .caption .visit {
+      animation:
+        t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-soft-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 4% cover 18%, exit 12% exit 90%;
+    }
+    @media (min-width: 621px) {
+      .work .project-index button:nth-child(1) span:not(.mini) { --tab-i: 0; }
+      .work .project-index button:nth-child(2) span:not(.mini) { --tab-i: 1; }
+      .work .project-index button:nth-child(3) span:not(.mini) { --tab-i: 2; }
+      .work .project-index button:nth-child(4) span:not(.mini) { --tab-i: 3; }
+      .work .project-index button:nth-child(5) span:not(.mini) { --tab-i: 4; }
+      .work .project-index button span:not(.mini) {
+        display: inline-block;
+        --tab-s: calc(var(--tab-i, 0) * 4%);
+        animation:
+          t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+          t-soft-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+        animation-timeline: view(), view();
+        animation-range:
+          entry var(--tab-s) entry calc(76% + var(--tab-s)),
+          exit calc(12% + var(--tab-s) * .4) exit calc(88% + var(--tab-s) * .4);
+      }
+    }
+
+    .flow-status {
+      animation:
+        t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-soft-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 5% cover 25%, exit 10% exit 88%;
+    }
+    .flow-copy .t-line {
+      --stagger: calc(min(var(--line-i, 0), 4) * 2.5%);
+      animation:
+        t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-line-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range:
+        entry calc(5% + var(--stagger)) cover calc(26% + var(--stagger)),
+        exit calc(10% + var(--stagger) * .35) exit calc(88% + var(--stagger) * .35);
+    }
+
+    .portrait {
+      animation:
+        print-develop auto cubic-bezier(.22, 1, .36, 1) backwards,
+        print-develop-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% cover 26%, exit 18% exit 95%;
+    }
+    .profile h2 .t-line {
+      animation:
+        t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-line-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range: entry 4% cover 24%, exit 10% exit 88%;
+    }
+    .profile h2 em {
+      animation:
+        t-em-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-em-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range: entry 9% cover 29%, exit 10% exit 88%;
+    }
+    .profile p .t-line {
+      --stagger: calc(min(var(--line-i, 0), 4) * 1%);
+      animation:
+        t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards,
+        t-line-exit auto cubic-bezier(.55, 0, .85, .25) forwards;
+      animation-timeline: --line, --line;
+      animation-range:
+        entry calc(2% + var(--stagger)) cover calc(13% + var(--stagger)),
+        exit calc(10% + var(--stagger) * .35) exit calc(90% + var(--stagger) * .35);
+    }
+
+    footer h2 span {
+      view-timeline: --line block;
+    }
+    footer h2 b {
+      animation: t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards;
+      animation-timeline: --line;
+      animation-range: entry 4% cover 26%;
+    }
+    footer h2 em {
+      animation: t-line-enter auto cubic-bezier(.22, 1, .36, 1) backwards;
+      animation-timeline: --line;
+      animation-range: entry 10% cover 32%;
+    }
+    .signature {
+      animation: t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 0% entry 82%;
     }
-    .portrait { animation-name: print-develop; animation-range: entry 0% entry 70%; }
-    .profile h2, footer h2 b, footer h2 em {
-      animation-name: typeset;
-      animation-range: entry 0% entry 95%;
+    .signoff address a:nth-child(1) {
+      animation: t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 78%;
     }
-    .signoff { animation-range: entry 0% entry 70%; }
+    .signoff address a:nth-child(2) {
+      animation: t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 10% entry 92%;
+    }
+    .return {
+      animation: t-soft-enter auto cubic-bezier(.22, 1, .36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 6% entry 88%;
+    }
   }
 }
 @keyframes lift-arrow {
@@ -722,15 +893,46 @@ footer i { color: var(--orange); }
   46% { transform: translateY(175%); }
   100% { transform: translateY(0); }
 }
-@keyframes print-rise {
-  from { opacity: .15; translate: 0 22px; }
+@keyframes t-line-enter {
+  from { translate: 0 calc(105% + .28em); opacity: 0; }
+  45% { opacity: 1; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes t-line-exit {
+  from { translate: 0 0; opacity: 1; }
+  55% { opacity: .75; }
+  to { translate: 0 calc(-105% - .2em); opacity: 0; }
+}
+@keyframes t-soft-enter {
+  from { opacity: 0; translate: 0 22px; }
+  45% { opacity: 1; }
   to { opacity: 1; translate: 0 0; }
 }
-@keyframes typeset {
-  from { translate: 0 65%; clip-path: inset(0 0 65%); }
-  to { translate: 0 0; clip-path: inset(0); }
+@keyframes t-soft-exit {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: 0 -18px; }
+}
+@keyframes t-cover-lift {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 0 -105%; opacity: .2; }
+}
+@keyframes t-ink-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes t-em-enter {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+@keyframes t-em-exit {
+  from { opacity: 1; }
+  to { opacity: .15; }
 }
 @keyframes print-develop {
   from { opacity: .25; translate: 0 6%; }
   to { opacity: 1; translate: 0 0; }
+}
+@keyframes print-develop-exit {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: .25; translate: 0 -5%; }
 }
