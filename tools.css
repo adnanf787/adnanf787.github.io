@@ -1,0 +1,153 @@
+.trade {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #0f0f0e;
+  color: var(--paper);
+  display: grid;
+  grid-template-columns: 47% 53%;
+  grid-template-areas: "title code" "design ai";
+  align-items: center;
+  padding: 8vw var(--edge) 10vw;
+  row-gap: 5vw;
+  font: 500 clamp(15px, 1.27vw, 25px)/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+
+.trade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/tools/abraded-paper.webp") center / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 19% 78%, transparent);
+}
+.trade h2 {
+  grid-area: title;
+  margin: 0 0 0 -.055em;
+  font-size: 15vw;
+  line-height: .83;
+  letter-spacing: -.065em;
+}
+.trade-line {
+  display: block;
+  width: fit-content;
+  clip-path: inset(-.08em -.14em -.18em);
+}
+.trade-line > * { display: block; }
+.trade-line + .trade-line { margin: .02em 0 0 .32em; }
+.trade em {
+  font: italic 400 .54em/1.06 "Times New Roman", Times, serif;
+  letter-spacing: -.067em;
+  white-space: nowrap;
+}
+.trade-design { grid-area: design; margin-left: 8vw; }
+.trade-code { grid-area: code; margin: 4vw 4vw 0 2vw; }
+.trade-ai { grid-area: ai; margin: 3vw 0 0 8vw; }
+.trade-group h3 {
+  margin: 0 0 1.65em;
+  font-size: max(14px, .94em);
+  font-weight: 500;
+  color: #c7c5be;
+}
+.trade-group h3 span {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+}
+.trade-group h3 span::before {
+  content: "";
+  width: 1.5em;
+  height: 2px;
+  background: #e85c37;
+}
+.trade ul {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.trade a {
+  display: flex;
+  flex-direction: column;
+  gap: .85em;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  min-width: 44px;
+  outline-offset: 6px;
+  --neon-core: rgb(255 255 255 / 0);
+  --neon-near: rgb(255 255 255 / 0);
+  --neon-far: rgb(255 255 255 / 0);
+  text-shadow: 0 0 2px var(--neon-core), 0 0 9px var(--neon-near);
+}
+.trade-design a {
+  flex-direction: row;
+  font-size: 1.45em;
+  letter-spacing: -.05em;
+}
+.trade img {
+  display: block;
+  width: auto;
+  height: clamp(44px, 5.1vw, 110px);
+  /* Keep the monochrome artwork and let its alpha channel shape each glow. */
+  filter: var(--mono, grayscale(1) brightness(1.32))
+    drop-shadow(0 0 1px var(--neon-core))
+    drop-shadow(0 0 5px var(--neon-near))
+    drop-shadow(0 0 12px var(--neon-far));
+}
+.trade-design img {
+  height: clamp(64px, 7.4vw, 160px);
+  --mono: grayscale(1) invert(1) contrast(1.9) brightness(.91);
+}
+.trade-code li:nth-child(2) img { --mono: grayscale(1) invert(1) brightness(.91); }
+.trade-code li:nth-child(3) img { --mono: grayscale(1) invert(1) brightness(1.6); }
+.trade-ai li:first-child img { --mono: grayscale(1) contrast(1.65) brightness(.9); }
+.trade-ai li:nth-child(2) img { --mono: grayscale(1) brightness(1.62); }
+.trade a:focus-visible { outline: 2px solid var(--paper); }
+.trade a:is(:hover, :focus-visible, :active) {
+  --neon-core: rgb(255 255 255 / .44);
+  --neon-near: rgb(255 255 255 / .29);
+  --neon-far: rgb(255 255 255 / .16);
+}
+.trade-code li:nth-child(2) img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #e9e7df55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trade a:focus-visible { opacity: 1; translate: none; }
+  .trade a { transition: text-shadow .45s ease; }
+  .trade img {
+    transition: filter .45s ease, transform .5s cubic-bezier(.18,.76,.22,1);
+  }
+  .trade a:is(:hover, :focus-visible, :active) img {
+    transform: translateY(-8px) scale(1.06);
+  }
+}
+@media (max-width: 960px) {
+  .trade-design { margin-left: 4vw; }
+  .trade-code { margin-right: 2vw; }
+  .trade-ai { margin-left: 3vw; }
+}
+@media (max-width: 760px) {
+  .trade {
+    padding-block: 16vw;
+    grid-template-areas: "title" "design" "code" "ai";
+    grid-template-columns: 100%;
+    row-gap: max(38px, 10vw);
+  }
+  .trade h2 { font-size: 30vw; }
+  .trade-design { margin: 0 0 0 16vw; }
+  .trade-code { margin: 0 6vw 0 0; }
+  .trade-ai { margin: 0 0 0 7vw; }
+  .trade-group h3 { margin-bottom: 1.2em; }
+  .trade a { font-size: clamp(13px, 3vw, 17px); }
+  .trade-design a { font-size: clamp(18px, 4.8vw, 26px); }
+  .trade img { height: clamp(38px, 10vw, 64px); }
+  .trade-design img { height: clamp(51px, 14vw, 90px); }
+  .trade-ai li { max-width: 31%; }
+  .trade-ai a { text-wrap: balance; }
+}

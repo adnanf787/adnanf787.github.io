@@ -96,24 +96,5 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .flow-stage { view-timeline-name: --teaser; }
-    .flow-logo, .flow-window {
-      animation: reveal-mark linear both;
-      animation-timeline: --teaser;
-      animation-range: entry 5% entry 70%;
-    }
-    .flow-window {
-      animation-name: lift-glimpse;
-      animation-range: entry 20% cover 43%;
-    }
-  }
-}
-@keyframes reveal-mark {
-  from { clip-path: inset(0 100% 0 0); opacity: .35; }
-  to { clip-path: inset(0); opacity: 1; }
-}
-@keyframes lift-glimpse {
-  from { translate: 0 32%; opacity: 0; }
-  to { translate: 0 -4%; opacity: 1; }
+  .flow-window { translate: 0 -4%; }
 }
